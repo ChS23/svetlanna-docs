@@ -8,144 +8,6 @@ from svetlanna.networks import ...
 
 ## Classes
 
-### ConvLayer4F
-
-<small>Inherits: `nn.Module`</small>
-
-Diffractive convolutional layer based on a 4f system.
-
-#### Methods
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`__init__`** <small className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs">constructor</small>
-
-```python
-__init__(self, simulation_parameters: SimulationParameters, focal_length: OptimizableFloat, conv_diffractive_mask: OptimizableTensor, conv_mask_norm: float = 2 * torch.pi, fs_method: Literal['fresnel', 'AS'] = 'AS')
-```
-
-
-<details open>
-<summary className="cursor-pointer font-semibold text-sm py-2">📥 Parameters</summary>
-
-| Parameter | Type | Description |
-|:---------|:----|:---------|
-| `None` | `simulation_parameters: SimulationParameters` | Simulation parameters. |
-| `None` | `focal_length: OptimizableFloat` | A focal length for [ThinLens][svetlanna.elements.ThinLens]'s in a 4f system. |
-| `None` | `conv_diffractive_mask: OptimizableTensor` | An initial mask for a [DiffractiveLayer][svetlanna.elements.DiffractiveLayer] placed between two lenses in the system. |
-| `None` | `conv_mask_norm: float` | A normalization factor for the convolutional mask. |
-| `None` | `fs_method: Literal['fresnel', 'AS']` | A method for FreeSpace's in the system. |
-
-</details>
-
-
-**Examples**
-
-- *```python* — 
-- *import svetlanna as sv* — 
-- *from svetlanna.visualization import show_structure* — 
-- *sim_params = ...* — 
-- *conv_layer_4f = ConvLayer4F(* — simulation_parameters=sim_params, focal_length=0.1, conv_diffractive_mask=torch.rand(sim_params.axis_sizes(("y", "x"))),
-- *)* — 
-- *show_structure(conv_layer_4f)* — 
-- *```* — 
-- *Output (in IPython environment):* — 
-- *&lt;iframe* — 
-- *src="show_structure_ConvLayer4F.html"* — 
-- *style="width:100%; height:250px; border: 0; color-scheme: inherit;" allowtransparency="true">&lt;/iframe>* — 
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`forward`**
-
-```python
-forward(self, input_wavefront: Wavefront)
-```
-
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`to_specs`**
-
-```python
-to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
-```
-
-</div>
-
-
-### ConvDiffNetwork4F
-
-<small>Inherits: `nn.Module`</small>
-
-A simple convolutional network with a 4f system as an optical convolutional layer.
-It consists of a [ConvLayer4F][svetlanna.networks.ConvLayer4F] and a [LinearOpticalSetup][svetlanna.LinearOpticalSetup] after it.
-
-#### Methods
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`__init__`** <small className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs">constructor</small>
-
-```python
-__init__(self, simulation_parameters: SimulationParameters, network_elements: Iterable[elements.Element], focal_length: OptimizableFloat, conv_diffractive_mask: OptimizableTensor, conv_mask_norm: float = 2 * torch.pi, fs_method: Literal['fresnel', 'AS'] = 'AS')
-```
-
-
-<details open>
-<summary className="cursor-pointer font-semibold text-sm py-2">📥 Parameters</summary>
-
-| Parameter | Type | Description |
-|:---------|:----|:---------|
-| `simulation_parameters` | `SimulationParameters` | Simulation parameters. |
-| `network_elements` | `Iterable[elements.Element]` | List of Elements for a Network after a convolutional layer (4f system). |
-| `None` | `focal_length: OptimizableFloat` | A focal length for [ThinLens][svetlanna.elements.ThinLens]'s in a 4f system. |
-| `None` | `conv_diffractive_mask: OptimizableTensor` | An initial mask for a [DiffractiveLayer][svetlanna.elements.DiffractiveLayer] placed between two lenses in the system. |
-| `None` | `conv_mask_norm: float` | A normalization factor for the convolutional mask. |
-| `None` | `fs_method: Literal['fresnel', 'AS']` | A method for FreeSpace's in the system. |
-
-</details>
-
-
-**Examples**
-
-- *```python* — 
-- *import svetlanna as sv* — 
-- *from svetlanna.visualization import show_structure* — 
-- *sim_params = ...* — 
-- *conv_diff_network_4f = ConvDiffNetwork4F(* — simulation_parameters=sim_params, network_elements=( sv.elements.FreeSpace( simulation_parameters=sim_params, distance=0.1, method="AS" ), sv.elements.ThinLens(simulation_parameters=sim_params, focal_length=0.1), sv.elements.FreeSpace( simulation_parameters=sim_params, distance=0.1, method="AS" ), ), focal_length=0.1, conv_diffractive_mask=torch.rand(sim_params.axis_sizes(("y", "x"))),
-- *)* — 
-- *show_structure(conv_diff_network_4f)* — 
-- *```* — 
-- *Output (in IPython environment):* — 
-- *&lt;iframe* — 
-- *src="show_structure_ConvDiffNetwork4F.html"* — 
-- *style="width:100%; height:25rem; border: 0; color-scheme: inherit;" allowtransparency="true">&lt;/iframe>* — 
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`forward`**
-
-```python
-forward(self, input_wavefront: Wavefront) -> Wavefront
-```
-
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`to_specs`**
-
-```python
-to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
-```
-
-</div>
-
-
 ### SimpleReservoir
 
 <small>Inherits: `torch.nn.Module`</small>
@@ -284,106 +146,6 @@ to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
 </div>
 
 
-### LinearOpticalSetupLike
-
-<small>Inherits: `Protocol`</small>
-
-Protocol for objects that behave like linear optical setups.
-
-This protocol provides flexibility when defining optical setups: any callable
-object (or composition of callables) is valid as long as it accepts a
-[Wavefront][svetlanna.Wavefront] and returns a [Wavefront][svetlanna.Wavefront].
-
-It generalizes [`LinearOpticalSetup`][svetlanna.LinearOpticalSetup].
-
-### DiffractiveRNN
-
-<small>Inherits: `nn.Module`</small>
-
-A simple recurrent diffractive network of an architecture proposed in the article:
-https://www.nature.com/articles/s41566-021-00796-w
-
-#### Properties
-
-<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-
-<div className="border rounded-lg p-4 dark:border-neutral-700">
-  <code className="text-sm font-semibold">device</code>
-  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1"></p>
-</div>
-</div>
-
-
-#### Methods
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`__init__`** <small className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs">constructor</small>
-
-```python
-__init__(self, sim_params: SimulationParameters, sequence_len: int, fusing_coeff: float, read_in_layer: nn.Sequential, memory_layer: nn.Sequential, hidden_forward_layer: nn.Sequential, read_out_layer: nn.Sequential, detector_layer: nn.Sequential, device: str | torch.device = torch.get_default_device())
-```
-
-sim_params: SimulationParameters
-    Simulation parameters for the task.
-sequence_len: int
-    A size (number of frames) of sequences (of Wavefronts) for prediction.
-fusing_coeff: float
-    A coefficient in a function for a hidden state (lambda in methods of the article).
-read_in_layer, memory_layer: nn.Sequential
-    Systems of elements for a D-RNN parts (see the article).
-hidden_forward_layer: nn.Sequential
-    System for a hidden state after each frame input.
-    Comment:
-        mix_i = (1 - fusing_coeff) * read_in_layer(input_i) + fusing_coeff * hidden_i
-        hidden_i = hidden_forward_layer(mix_i)
-read_out_layer, detector_layer: nn.Sequential
-    System of elements for a D-RNN output. `detector_layer` ends with a Detector!
-device: torch.device
-    Specified device.
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`forward`**
-
-```python
-forward(self, subsequence_wf: Wavefront)
-```
-
-
-<details open>
-<summary className="cursor-pointer font-semibold text-sm py-2">📥 Parameters</summary>
-
-| Parameter | Type | Description |
-|:---------|:----|:---------|
-| `None` | `subsequence_wf: Wavefront('batch_size', 'sequence_len', 'y', 'x')` | Wavefronts for a sequence. Comment: works for a single wavelength in SimulationParameters! |
-
-</details>
-
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`to_specs`**
-
-```python
-to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
-```
-
-</div>
-
-<div className="border-l-4 border-blue-500 pl-4 my-6">
-
-**`to`**
-
-```python
-to(self, device: str | torch.device | int) -> 'DiffractiveRNN'
-```
-
-</div>
-
-
 ### LinearAutoencoder
 
 <small>Inherits: `nn.Module`</small>
@@ -495,3 +257,241 @@ to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
 
 </div>
 
+
+### ConvLayer4F
+
+<small>Inherits: `nn.Module`</small>
+
+Diffractive convolutional layer based on a 4f system.
+
+#### Methods
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`__init__`** <small className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs">constructor</small>
+
+```python
+__init__(self, simulation_parameters: SimulationParameters, focal_length: OptimizableFloat, conv_diffractive_mask: OptimizableTensor, conv_mask_norm: float = 2 * torch.pi, fs_method: Literal['fresnel', 'AS'] = 'AS')
+```
+
+
+<details open>
+<summary className="cursor-pointer font-semibold text-sm py-2">📥 Parameters</summary>
+
+| Parameter | Type | Description |
+|:---------|:----|:---------|
+| `None` | `simulation_parameters: SimulationParameters` | Simulation parameters. |
+| `None` | `focal_length: OptimizableFloat` | A focal length for [ThinLens][svetlanna.elements.ThinLens]'s in a 4f system. |
+| `None` | `conv_diffractive_mask: OptimizableTensor` | An initial mask for a [DiffractiveLayer][svetlanna.elements.DiffractiveLayer] placed between two lenses in the system. |
+| `None` | `conv_mask_norm: float` | A normalization factor for the convolutional mask. |
+| `None` | `fs_method: Literal['fresnel', 'AS']` | A method for FreeSpace's in the system. |
+
+</details>
+
+
+**Examples**
+
+- *```python* — 
+- *import svetlanna as sv* — 
+- *from svetlanna.visualization import show_structure* — 
+- *sim_params = ...* — 
+- *conv_layer_4f = ConvLayer4F(* — simulation_parameters=sim_params, focal_length=0.1, conv_diffractive_mask=torch.rand(sim_params.axis_sizes(("y", "x"))),
+- *)* — 
+- *show_structure(conv_layer_4f)* — 
+- *```* — 
+- *Output (in IPython environment):* — 
+- *&lt;iframe* — 
+- *src="show_structure_ConvLayer4F.html"* — 
+- *style="width:100%; height:250px; border: 0; color-scheme: inherit;" allowtransparency="true">&lt;/iframe>* — 
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`forward`**
+
+```python
+forward(self, input_wavefront: Wavefront)
+```
+
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`to_specs`**
+
+```python
+to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
+```
+
+</div>
+
+
+### ConvDiffNetwork4F
+
+<small>Inherits: `nn.Module`</small>
+
+A simple convolutional network with a 4f system as an optical convolutional layer.
+It consists of a [ConvLayer4F][svetlanna.networks.ConvLayer4F] and a [LinearOpticalSetup][svetlanna.LinearOpticalSetup] after it.
+
+#### Methods
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`__init__`** <small className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs">constructor</small>
+
+```python
+__init__(self, simulation_parameters: SimulationParameters, network_elements: Iterable[elements.Element], focal_length: OptimizableFloat, conv_diffractive_mask: OptimizableTensor, conv_mask_norm: float = 2 * torch.pi, fs_method: Literal['fresnel', 'AS'] = 'AS')
+```
+
+
+<details open>
+<summary className="cursor-pointer font-semibold text-sm py-2">📥 Parameters</summary>
+
+| Parameter | Type | Description |
+|:---------|:----|:---------|
+| `simulation_parameters` | `SimulationParameters` | Simulation parameters. |
+| `network_elements` | `Iterable[elements.Element]` | List of Elements for a Network after a convolutional layer (4f system). |
+| `None` | `focal_length: OptimizableFloat` | A focal length for [ThinLens][svetlanna.elements.ThinLens]'s in a 4f system. |
+| `None` | `conv_diffractive_mask: OptimizableTensor` | An initial mask for a [DiffractiveLayer][svetlanna.elements.DiffractiveLayer] placed between two lenses in the system. |
+| `None` | `conv_mask_norm: float` | A normalization factor for the convolutional mask. |
+| `None` | `fs_method: Literal['fresnel', 'AS']` | A method for FreeSpace's in the system. |
+
+</details>
+
+
+**Examples**
+
+- *```python* — 
+- *import svetlanna as sv* — 
+- *from svetlanna.visualization import show_structure* — 
+- *sim_params = ...* — 
+- *conv_diff_network_4f = ConvDiffNetwork4F(* — simulation_parameters=sim_params, network_elements=( sv.elements.FreeSpace( simulation_parameters=sim_params, distance=0.1, method="AS" ), sv.elements.ThinLens(simulation_parameters=sim_params, focal_length=0.1), sv.elements.FreeSpace( simulation_parameters=sim_params, distance=0.1, method="AS" ), ), focal_length=0.1, conv_diffractive_mask=torch.rand(sim_params.axis_sizes(("y", "x"))),
+- *)* — 
+- *show_structure(conv_diff_network_4f)* — 
+- *```* — 
+- *Output (in IPython environment):* — 
+- *&lt;iframe* — 
+- *src="show_structure_ConvDiffNetwork4F.html"* — 
+- *style="width:100%; height:25rem; border: 0; color-scheme: inherit;" allowtransparency="true">&lt;/iframe>* — 
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`forward`**
+
+```python
+forward(self, input_wavefront: Wavefront) -> Wavefront
+```
+
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`to_specs`**
+
+```python
+to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
+```
+
+</div>
+
+
+### DiffractiveRNN
+
+<small>Inherits: `nn.Module`</small>
+
+A simple recurrent diffractive network of an architecture proposed in the article:
+https://www.nature.com/articles/s41566-021-00796-w
+
+#### Properties
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+
+<div className="border rounded-lg p-4 dark:border-neutral-700">
+  <code className="text-sm font-semibold">device</code>
+  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1"></p>
+</div>
+</div>
+
+
+#### Methods
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`__init__`** <small className="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs">constructor</small>
+
+```python
+__init__(self, sim_params: SimulationParameters, sequence_len: int, fusing_coeff: float, read_in_layer: nn.Sequential, memory_layer: nn.Sequential, hidden_forward_layer: nn.Sequential, read_out_layer: nn.Sequential, detector_layer: nn.Sequential, device: str | torch.device = torch.get_default_device())
+```
+
+sim_params: SimulationParameters
+    Simulation parameters for the task.
+sequence_len: int
+    A size (number of frames) of sequences (of Wavefronts) for prediction.
+fusing_coeff: float
+    A coefficient in a function for a hidden state (lambda in methods of the article).
+read_in_layer, memory_layer: nn.Sequential
+    Systems of elements for a D-RNN parts (see the article).
+hidden_forward_layer: nn.Sequential
+    System for a hidden state after each frame input.
+    Comment:
+        mix_i = (1 - fusing_coeff) * read_in_layer(input_i) + fusing_coeff * hidden_i
+        hidden_i = hidden_forward_layer(mix_i)
+read_out_layer, detector_layer: nn.Sequential
+    System of elements for a D-RNN output. `detector_layer` ends with a Detector!
+device: torch.device
+    Specified device.
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`forward`**
+
+```python
+forward(self, subsequence_wf: Wavefront)
+```
+
+
+<details open>
+<summary className="cursor-pointer font-semibold text-sm py-2">📥 Parameters</summary>
+
+| Parameter | Type | Description |
+|:---------|:----|:---------|
+| `None` | `subsequence_wf: Wavefront('batch_size', 'sequence_len', 'y', 'x')` | Wavefronts for a sequence. Comment: works for a single wavelength in SimulationParameters! |
+
+</details>
+
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`to_specs`**
+
+```python
+to_specs(self) -> Iterable[ParameterSpecs | SubelementSpecs]
+```
+
+</div>
+
+<div className="border-l-4 border-blue-500 pl-4 my-6">
+
+**`to`**
+
+```python
+to(self, device: str | torch.device | int) -> 'DiffractiveRNN'
+```
+
+</div>
+
+
+### LinearOpticalSetupLike
+
+<small>Inherits: `Protocol`</small>
+
+Protocol for objects that behave like linear optical setups.
+
+This protocol provides flexibility when defining optical setups: any callable
+object (or composition of callables) is valid as long as it accepts a
+[Wavefront][svetlanna.Wavefront] and returns a [Wavefront][svetlanna.Wavefront].
+
+It generalizes [`LinearOpticalSetup`][svetlanna.LinearOpticalSetup].
